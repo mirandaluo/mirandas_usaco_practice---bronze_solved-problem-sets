@@ -1,0 +1,30 @@
+#january problem 1 usaco bronze
+
+def solution():
+    N = int(input())
+    hay = [int(i) for i in input().split()]
+
+    possibilities = N*[0]
+
+    for i in range(N-1):
+        if hay[i] == hay[i+1]:
+            possibilities[hay[i]-1] = 1
+        if i < N - 2 and hay[i] == hay[1+2]:
+            possibilities[hay[i]-1] = 1
+
+         
+    valid = []
+    for i in range(N):
+        if possibilities[i] == 1:
+            valid.append(i+1)
+    
+    if len(valid) == 0:
+        print(-1)
+    else:
+        print(* valid)
+
+
+    
+    T = int(input())
+    for i in range (T):
+        solution()
